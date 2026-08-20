@@ -34,23 +34,17 @@ with open(model_file, "rb") as f:
 
 print("Loaded model:", model_file)
 
-# -----------------------------
 # Predictions
-# -----------------------------
 y_pred = model.predict(X_test)
 
-# -----------------------------
 # Accuracy
-# -----------------------------
 acc = accuracy_score(y_test, y_pred)
 print("Accuracy:", acc)
 
 with open("results/accuracy.txt", "w") as f:
     f.write(f"Accuracy: {acc:.4f}")
 
-# -----------------------------
 # Classification Report
-# -----------------------------
 report = classification_report(y_test, y_pred)
 
 print("\nClassification Report:\n", report)
@@ -58,9 +52,7 @@ print("\nClassification Report:\n", report)
 with open("results/classification_report.txt", "w") as f:
     f.write(report)
 
-# -----------------------------
 # Confusion Matrix
-# -----------------------------
 cm = confusion_matrix(y_test, y_pred)
 
 disp = ConfusionMatrixDisplay(confusion_matrix=cm)
@@ -69,9 +61,7 @@ plt.title("Confusion Matrix")
 plt.savefig("results/confusion_matrix.png")
 plt.close()
 
-# -----------------------------
 # ROC-AUC Curve
-# -----------------------------
 if hasattr(model, "predict_proba"):
     y_prob = model.predict_proba(X_test)[:, 1]
 else:
