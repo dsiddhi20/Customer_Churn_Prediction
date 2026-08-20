@@ -11,9 +11,7 @@ X_test = pd.read_csv("processed/X_test.csv")
 y_train = pd.read_csv("processed/y_train.csv").values.ravel()
 y_test = pd.read_csv("processed/y_test.csv").values.ravel()
 
-# -----------------------------
 # Logistic Regression
-# -----------------------------
 lr_model = LogisticRegression(max_iter=1000)
 lr_model.fit(X_train, y_train)
 
@@ -22,9 +20,7 @@ lr_acc = accuracy_score(y_test, lr_pred)
 
 print("Logistic Regression Accuracy:", lr_acc)
 
-# -----------------------------
 # Random Forest
-# -----------------------------
 rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
 rf_model.fit(X_train, y_train)
 
@@ -33,9 +29,8 @@ rf_acc = accuracy_score(y_test, rf_pred)
 
 print("Random Forest Accuracy:", rf_acc)
 
-# -----------------------------
 # Save best model
-# -----------------------------
+
 os.makedirs("models", exist_ok=True)
 
 if rf_acc >= lr_acc:
